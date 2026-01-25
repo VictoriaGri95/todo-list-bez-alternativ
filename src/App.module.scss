@@ -62,13 +62,17 @@
       color: white;
     }
   }
+  &.selected {
+    border-color: blue;
+  }
 }
+
 
 .itemName {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 1rem;
-  align-items: center; // Важно для вертикального выравнивания
+  align-items: center;
 
   .label {
     font-weight: bold;

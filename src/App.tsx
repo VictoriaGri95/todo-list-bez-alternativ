@@ -1,4 +1,5 @@
 import s from './App.module.scss'
+import {useState} from "react";
 
 const tasks = [
   {
@@ -47,15 +48,20 @@ const priorityClasses = [
 ]
 
 function App() {
+  const [selectedTaskId, setSelectedTaskId] = useState(null)
+  
+  
   return (
     <div className={s.root}>
+      <button onClick={() => {setSelectedTaskId(null)}}>Сбросить выделение</button>
       <ul className={s.list}>
         {tasks.map(task => (
           <li
-            className={`${s.listItem} ${priorityClasses[task.priority]}`}
+            className={`${s.listItem} ${priorityClasses[task.priority]} ${selectedTaskId === task.id ? s.selected : ""}`}
             key={task.id}
+            onClick={() => {setSelectedTaskId(task.id)}}
           >
-            <div className={s.itemName}>
+            <div className={s.itemName} >
               <span className={s.label}>Заголовок:</span>
               <span className={`${s.value} ${task.isDone ? s.isDone : ''}`}>
                 {task.title}
